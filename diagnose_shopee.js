@@ -1,17 +1,40 @@
 #!/usr/bin/env node
 /**
  * SCRIPT CHẨN ĐOÁN XÁC ĐỊNH: BỊ SHOPEE CHẶN HAY LỖI LOGIC MÔI TRƯỜNG
+ * Hỗ trợ đọc Proxy từ file .env (SHOPEE_CHECK_BROWSER_PROXY, PROXY, FIXED_PROXY...)
  * Cách dùng: node diagnose_shopee.js [SĐT_CẦN_TEST]
  */
 
+require('dotenv').config();
 const axios = require('axios');
 const path = require('path');
 const fs = require('fs');
+const { HttpsProxyAgent } = require('https-proxy-agent');
+const { SocksProxyAgent } = require('socks-proxy-agent');
 
 const testPhone = process.argv[2] || '0912345678';
+const configuredProxy = process.env.SHOPEE_CHECK_BROWSER_PROXY
+    || process.env.SHOPEE_CHECK_PROXY
+    || process.env.FIXED_PROXY
+    || process.env.PROXY
+    || '';
+
 console.log(`\n====================================================`);
 console.log(`  BẮT ĐẦU CHẨN ĐOÁN CHO SĐT: ${testPhone}`);
+if (configuredProxy) {
+    console.log(`  🌐 PROXY ĐANG SỬ DỤNG từ .env: ${configuredProxy}`);
+} else {
+    console.log(`  ⚠️ KHÔNG CÓ PROXY trong .env (Dùng IP VPS trực tiếp)`);
+}
 console.log(`====================================================\n`);
+
+function getProxyAgent(proxyUrl) {
+    if (!proxyUrl) return null;
+    if (proxyUrl.startsWith('socks')) {
+        return new SocksProxyAgent(proxyUrl);
+    }
+    return new HttpsProxyAgent(proxyUrl.startsWith('http') ? proxyUrl : `http://${proxyUrl}`);
+}
 
 async function runDiagnostic() {
     let playwrightOk = false;
@@ -24,7 +47,6 @@ async function runDiagnostic() {
         let chromePath = process.env.SHOPEE_CHROME_PATH || '';
         let options = { headless: true };
         
-        // Thử tìm Chrome hệ thống nếu có
         const commonPaths = [
             'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
             'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
@@ -38,6 +60,7 @@ async function runDiagnostic() {
             }
         }
         if (chromePath) options.executablePath = chromePath;
+        if (configuredProxy) options.proxy = { server: configuredProxy };
 
         const browser = await playwright.chromium.launch(options);
         await browser.close();
@@ -55,6 +78,22 @@ async function runDiagnostic() {
     let shopeeError = null;
 
     try {
+        const agent = getProxyAgent(configuredProxy);
+        const axiosConfig = {
+            headers: {
+                'Content-Type': 'application/json',
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+                'x-shopee-language': 'vi'
+            },
+            timeout: 12000,
+            validateStatus: () => true
+        };
+        if (agent) {
+            axiosConfig.httpAgent = agent;
+            axiosConfig.httpsAgent = agent;
+            axiosConfig.proxy = false;
+        }
+
         const res = await axios.post(
             'https://shopee.vn/api/v4/account/get_user_login_methods',
             {
@@ -63,15 +102,7 @@ async function runDiagnostic() {
                 client_type: 1,
                 support_login_methods: [1, 2, 4, 5, 7, 9, 11, 12, 13, 14]
             },
-            {
-                headers: {
-                    'Content-Type': 'application/json',
-                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-                    'x-shopee-language': 'vi'
-                },
-                timeout: 10000,
-                validateStatus: () => true
-            }
+            axiosConfig
         );
         shopeeHttpStatus = res.status;
         shopeeResponseBody = res.data;
@@ -92,21 +123,21 @@ async function runDiagnostic() {
     }
 
     if (shopeeHttpStatus === 403 || shopeeHttpStatus === 429) {
-        console.log('\n🛑 KẾT LUẬN: BỊ SHOPEE CHẶN IP / PROXY (HTTP 403 / 429)!');
-        console.log('   Shopee đang chặn địa chỉ IP VPS của bạn.');
-        console.log('   -> Hướng giải quyết: Đổi IP VPS, gán Proxy vào .env (SHOPEE_CHECK_BROWSER_PROXY) hoặc dùng 4G/Proxy xoay.');
+        console.log('\n🛑 KẾT LUẬN: PROXY / IP VẪN BỊ SHOPEE CHẶN (HTTP 403 / 429)!');
+        console.log(`   Proxy (${configuredProxy || 'IP VPS'}) đang bị Shopee từ chối.`);
+        console.log('   -> Hướng giải quyết: Kiểm tra lại Proxy trong .env, đảm bảo Proxy còn sống và là IP Việt Nam.');
         return;
     }
 
     if (shopeeResponseBody && (shopeeResponseBody.error === 90309999 || shopeeResponseBody.error === '90309999' || shopeeResponseBody.error_msg?.includes('DataDome'))) {
         console.log('\n🛑 KẾT LUẬN: BỊ SHOPEE CHẶN CHỐNG SPAM (Mã 90309999 / DataDome Captcha)!');
-        console.log('   Shopee phát hiện quá nhiều request từ IP/Session này.');
-        console.log('   -> Hướng giải quyết: Thêm Session Cookie mới vào DB hoặc bật Proxy xoay.');
+        console.log('   Shopee phát hiện quá nhiều request từ Proxy/Session này.');
+        console.log('   -> Hướng giải quyết: Đổi Proxy mới hoặc nạp Session Cookie mới vào DB.');
         return;
     }
 
     if (shopeeHttpStatus === 200 && shopeeResponseBody && shopeeResponseBody.data) {
-        console.log('\n✅ KẾT LUẬN: HỆ THỐNG & SHOPEE ĐANG HOẠT ĐỘNG 100% BÌNH THƯỜNG!');
+        console.log('\n✅ KẾT LUẬN: THÀNH CÔNG! PROXY & SHOPEE API HOẠT ĐỘNG 100% BÌNH THƯỜNG!');
         console.log(`   Shopee Phản hồi HTTP 200 OK.`);
         console.log(`   Dữ liệu nhận được:`, JSON.stringify(shopeeResponseBody.data).slice(0, 150) + '...');
         return;
