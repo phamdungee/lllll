@@ -1,0 +1,12 @@
+python-telegram-bot[job-queue,webhooks]
+motor
+pymongo[srv]
+dnspython
+certifi
+httpx
+requests
+python-dotenv
+aiohttp
+nest-asyncio
+playwright
+supabase

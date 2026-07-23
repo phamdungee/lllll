@@ -1,0 +1,96 @@
+{
+  "pbtResults": {
+    "1. Write bug condition exploration test": {
+      "status": "passed",
+      "failingExample": "{\"phone\":\"0564265439\",\"timeoutMs\":60000} → {\"success\":false,\"error\":\"playwright_api:90309999\",\"input_type\":\"phone\",\"attempts\":[{\"source\":\"account\",\"username\":\"l30hlojl3r\",\"error\":\"rn_ios: HTTP 403 | android: HTTP 403 | pc_full: HTTP 403 | pc_minimal: HTTP 403\"},{\"source\":\"cookieless_browser\",\"username\":\"cookieless_browser\",\"error\":\"playwright_api:90309999\"},{\"source\":\"account\",\"username\":\"l30hlojl3r\",\"error\":\"playwright_api:90309999\"}]} — elapsed: 31.86s",
+      "lastRunTimestamp": 1784741258020
+    }
+  },
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "1729b597-50fe-485f-8a1d-d7700ca35c19",
+        "chatSessionId": "sess_61adbe9f-05a7-417c-9f59-b3cacba0da29",
+        "timestamp": 1784741146379
+      },
+      {
+        "executionId": "1729b597-50fe-485f-8a1d-d7700ca35c19",
+        "chatSessionId": "sess_61adbe9f-05a7-417c-9f59-b3cacba0da29",
+        "timestamp": 1784741158056
+      },
+      {
+        "executionId": "1729b597-50fe-485f-8a1d-d7700ca35c19",
+        "chatSessionId": "sess_61adbe9f-05a7-417c-9f59-b3cacba0da29",
+        "timestamp": 1784741277093
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "1729b597-50fe-485f-8a1d-d7700ca35c19",
+        "chatSessionId": "sess_61adbe9f-05a7-417c-9f59-b3cacba0da29",
+        "timestamp": 1784741146614
+      },
+      {
+        "executionId": "1729b597-50fe-485f-8a1d-d7700ca35c19",
+        "chatSessionId": "sess_61adbe9f-05a7-417c-9f59-b3cacba0da29",
+        "timestamp": 1784741288649
+      }
+    ],
+    "3.1 Detect Chromium executable path and add SHOPEE_CHROME_PATH to .env": [
+      {
+        "executionId": "1729b597-50fe-485f-8a1d-d7700ca35c19",
+        "chatSessionId": "sess_61adbe9f-05a7-417c-9f59-b3cacba0da29",
+        "timestamp": 1784741146682
+      }
+    ],
+    "3.2 Enable cookieless browser mode and set explicit browser config in .env": [
+      {
+        "executionId": "1729b597-50fe-485f-8a1d-d7700ca35c19",
+        "chatSessionId": "sess_61adbe9f-05a7-417c-9f59-b3cacba0da29",
+        "timestamp": 1784741146743
+      }
+    ],
+    "3.3 Add cookie re-injection after page navigation in fetchShopeeAccountWithPlaywright": [
+      {
+        "executionId": "1729b597-50fe-485f-8a1d-d7700ca35c19",
+        "chatSessionId": "sess_61adbe9f-05a7-417c-9f59-b3cacba0da29",
+        "timestamp": 1784741146798
+      }
+    ],
+    "3.4 Improve retry logic in fetchShopeeAccountWithPlaywright to navigate away then back": [
+      {
+        "executionId": "1729b597-50fe-485f-8a1d-d7700ca35c19",
+        "chatSessionId": "sess_61adbe9f-05a7-417c-9f59-b3cacba0da29",
+        "timestamp": 1784741146840
+      }
+    ],
+    "3.5 Restart server and run smoke test": [
+      {
+        "executionId": "1729b597-50fe-485f-8a1d-d7700ca35c19",
+        "chatSessionId": "sess_61adbe9f-05a7-417c-9f59-b3cacba0da29",
+        "timestamp": 1784741146895
+      }
+    ],
+    "3.6 Verify bug condition exploration test now passes": [
+      {
+        "executionId": "1729b597-50fe-485f-8a1d-d7700ca35c19",
+        "chatSessionId": "sess_61adbe9f-05a7-417c-9f59-b3cacba0da29",
+        "timestamp": 1784741146937
+      }
+    ],
+    "3.7 Verify preservation tests still pass": [
+      {
+        "executionId": "1729b597-50fe-485f-8a1d-d7700ca35c19",
+        "chatSessionId": "sess_61adbe9f-05a7-417c-9f59-b3cacba0da29",
+        "timestamp": 1784741147022
+      }
+    ],
+    "4. Checkpoint — Ensure all tests pass": [
+      {
+        "executionId": "1729b597-50fe-485f-8a1d-d7700ca35c19",
+        "chatSessionId": "sess_61adbe9f-05a7-417c-9f59-b3cacba0da29",
+        "timestamp": 1784741147088
+      }
+    ]
+  }
+}

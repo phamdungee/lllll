@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  shopee-webcheck:
+    build: .
+    container_name: shopee_webcheck_vps
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "8443:8443"
+      - "3000:3000"
+    volumes:
+      - ./shopee_cookie.txt:/app/shopee_cookie.txt
+      - ./bot_state.pickle:/app/bot_state.pickle

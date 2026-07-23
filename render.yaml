@@ -1,0 +1,160 @@
+services:
+  - type: web
+    name: shopee-bot
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: SHOPEE_BROWSER_FETCH_ENABLED
+        value: "false"
+      - key: SHOPEE_VARIANTS_API_RETRIES
+        value: "1"
+      - key: SHOPEE_VARIANTS_API_TIMEOUT
+        value: "18"
+      - key: RENDER
+        value: "true"
+      - key: BOT_PARALLEL_WORKERS
+        value: "6"
+      - key: BOT_CONCURRENT_UPDATES
+        value: "6"
+      - key: SHOPEE_BROWSER_POOL_SIZE
+        value: "2"
+      - key: SHOPEE_BROWSER_PAGE_CONCURRENCY
+        value: "1"
+      - key: SHOPEE_CHECK_CONCURRENCY
+        value: "2"
+      - key: SHOPEE_CHECK_LOCAL_MAX_SESSIONS
+        value: "2"
+      - key: SHOPEE_CHECK_SESSION_BATCH_SIZE
+        value: "1"
+      - key: SHOPEE_WORKER_CONCURRENCY
+        value: "2"
+      - key: SHOPEE_CHECK_WARMUP_WORKERS
+        value: "1"
+      - key: CHANGE_MAIL_WORKER_COUNT
+        value: "4"
+      - key: AUTO_TRACKING_CONCURRENCY
+        value: "4"
+      - key: TRACKING_USE_MONGO_PROXY
+        value: "true"
+      - key: TRACKING_PROXY_DB_NAME
+        value: "shopee_web"
+      - key: TRACKING_PROXY_COLLECTION
+        value: "system_proxies"
+      - key: TRACKING_PROXY_ROTATE_EVERY
+        value: "300"
+      - key: SHOPEE_LEGACY_API_FALLBACK
+        value: "false"
+      - key: SHOPEE_CHECK_WEB_FALLBACK
+        value: "true"
+      - key: SHOPEE_CHECK_WEB_FIRST
+        value: "false"
+      - key: SHOPEE_CHECK_RENDER_LOCAL_FIRST
+        value: "true"
+      - key: SHOPEE_CHECK_ALLOW_WEB_RACE
+        value: "true"
+      - key: SHOPEE_CHECK_WEB_ON_BLOCK
+        value: "true"
+      - key: SHOPEE_CHECK_WEB_FALLBACK_TIMEOUT
+        value: "8"
+      - key: SHOPEE_CHECK_WEB_FALLBACK_TIMEOUT_MAX
+        value: "24"
+      - key: SHOPEE_CHECK_WEB_MAX_SESSIONS
+        value: "3"
+      - key: SHOPEE_CHECK_WEB_RETRIES
+        value: "1"
+      - key: SHOPEE_CHECK_WEB_FAST_STATUS
+        value: "true"
+      - key: SHOPEE_CHECK_SKIP_WEB_WHEN_LOCAL_BLOCKED
+        value: "false"
+      - key: SHOPEE_CHECK_RENDER_BROWSER_ONLY
+        value: "false"
+      - key: SHOPEE_CHECK_SUBPROCESS
+        value: "true"
+      - key: SHOPEE_CHECK_FAST_STATUS
+        value: "true"
+      - key: SHOPEE_CHECK_FAST_REPLY
+        value: "true"
+      - key: SHOPEE_CHECK_FULL_ENRICH
+        value: "true"
+      - key: SHOPEE_CHECK_FULL_ENRICH_TIMEOUT
+        value: "35"
+      - key: SHOPEE_CHECK_DB_CACHE
+        value: "true"
+      - key: SHOPEE_CHECK_DB_CACHE_TTL
+        value: "86400"
+      - key: SHOPEE_CHECK_RETRY_MAX_ATTEMPTS
+        value: "1"
+      - key: SHOPEE_CHECK_WORKER_TIMEOUT
+        value: "30"
+      - key: SHOPEE_CHECK_WORKER_NICE
+        value: "10"
+      - key: SHOPEE_CHECK_BACKGROUND_WARMUP
+        value: "true"
+      - key: SHOPEE_CHECK_BACKGROUND_WARMUP_DELAY
+        value: "0.2"
+      - key: SHOPEE_CHECK_COOKIELESS_BROWSER
+        value: "false"
+      - key: SHOPEE_CHECK_PREFER_COOKIELESS_BROWSER
+        value: "false"
+      - key: SHOPEE_CHECK_INFLIGHT_POLL_TIMEOUT
+        value: "0.8"
+      - key: SHOPEE_ACCOUNT_BROWSER_TIMEOUT
+        value: "4"
+      - key: SHOPEE_CHECK_LOCAL_TIMEOUT
+        value: "4"
+      - key: SHOPEE_CHECK_FAST_TIMEOUT
+        value: "4"
+      - key: SHOPEE_DIRECT_CHECK_TIMEOUT
+        value: "4"
+      - key: SHOPEE_CHECK_KEEPALIVE
+        value: "true"
+      - key: SHOPEE_CHECK_KEEPALIVE_INTERVAL
+        value: "120"
+      - key: SHOPEE_CHECK_COLD_BROWSER_TIMEOUT
+        value: "1.2"
+      - key: SHOPEE_CHECK_WARMUP_TIMEOUT
+        value: "30"
+      - key: SHOPEE_CHECK_WARMING_RETRIES
+        value: "6"
+      - key: SHOPEE_CHECK_WARMING_RETRY_DELAY
+        value: "1.5"
+      - key: SHOPEE_CHECK_STARTUP_WAIT_READY
+        value: "false"
+      - key: SHOPEE_CHECK_STARTUP_RETRIES
+        value: "3"
+      - key: SHOPEE_CHECK_STARTUP_RETRY_DELAY
+        value: "1.5"
+      - key: SHOPEE_BROWSER_SINGLE_PROCESS
+        value: "false"
+      - key: SHOPEE_BROWSER_NAV_TIMEOUT
+        value: "5"
+      - key: SHOPEE_BROWSER_EVAL_TIMEOUT
+        value: "10"
+      - key: SHOPEE_CHECK_EVAL_BUDGET
+        value: "24"
+      - key: SHOPEE_BROWSER_SETTLE_TIMEOUT
+        value: "8"
+      - key: SHOPEE_BROWSER_LAUNCH_TIMEOUT
+        value: "15"
+      - key: SHOPEE_BROWSER_READY_SLEEP
+        value: "0.25"
+      - key: BAN_CHECK_CACHE_TTL
+        value: "45"
+      - key: BAN_CHECK_TIMEOUT
+        value: "0.8"
+      - key: GROUP_TRACK_CACHE_TTL
+        value: "900"
+      - key: PLAYWRIGHT_BROWSERS_PATH
+        value: "/ms-playwright"
+      - key: BOT_TOKEN
+        sync: false
+      - key: MONGO_URI
+        sync: false
+      - key: BANK_TOKEN
+        sync: false
+      - key: RENDER_EXTERNAL_URL
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: MAIN_ADMIN_ID
+        sync: false

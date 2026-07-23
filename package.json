@@ -1,0 +1,20 @@
+{
+  "name": "shopee-webcheck-server",
+  "version": "1.0.0",
+  "description": "Shopee WebCheck & Utility Express API Server",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.110.8",
+    "axios": "^1.7.9",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "https-proxy-agent": "^7.0.6",
+    "mongoose": "^9.8.0",
+    "playwright-core": "^1.49.1",
+    "socks-proxy-agent": "^8.0.5"
+  }
+}

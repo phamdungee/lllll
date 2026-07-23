@@ -1,0 +1,354 @@
+[
+  {
+    "collection": "80156022259097",
+    "status_code": 200,
+    "ok": true,
+    "response": {
+      "error": null,
+      "error_message": null,
+      "data": [
+        {
+          "vouchers": [
+            {
+              "voucher": {
+                "voucher_identifier": {
+                  "promotion_id": 1428006939561984,
+                  "voucher_code": "CRMNUIIZCL100T6BVQ2",
+                  "signature": "5ebc53eda56715e7b583130b10f32ca82f1398afb70ce5bfa4c59a5c8398e203",
+                  "signature_source": 0
+                },
+                "info": {
+                  "status": 1,
+                  "voucher_market_type": 1,
+                  "use_type": 0,
+                  "voucher_external_market_type": null
+                },
+                "reward_info": {
+                  "reward_type": 0,
+                  "min_spend": 0,
+                  "value": 10000000000,
+                  "percentage": 0,
+                  "cap": 0,
+                  "min_item_quantity": 0
+                },
+                "shop_id": 0,
+                "time_info": {
+                  "start_time": 1780246800,
+                  "end_time": 1782838740,
+                  "claim_start_time": 1780246800,
+                  "claim_end_time": 1782838740,
+                  "valid_days": 0,
+                  "valid_duration": {
+                    "value_in_secs": 0,
+                    "type": 0
+                  },
+                  "has_expired": false
+                },
+                "quota_info": {
+                  "percentage_claimed": 0,
+                  "percentage_used": 13,
+                  "quota_type": 1,
+                  "fully_redeemed": false,
+                  "fully_used": false,
+                  "usage_limit_per_user": 1,
+                  "remaining_usage_limit": 1,
+                  "disabled": false
+                },
+                "ui_info": {
+                  "icon_hash": "e6a3b7beffa95ca492926978d5235f79",
+                  "icon_text": "SHOPEE",
+                  "use_link": null,
+                  "title": null,
+                  "display_labels": null,
+                  "customised_labels": [
+                    "Dành cho Đơn đầu tiên"
+                  ],
+                  "customised_product_scope_tags": null,
+                  "user_scope_error_message": null,
+                  "ui_display_type": null,
+                  "customised_mall_name": null,
+                  "small_icon_list": null,
+                  "is_shop_official": false,
+                  "is_shop_preferred": false,
+                  "shopee_wallet_only": false,
+                  "sub_icon_text": null,
+                  "is_customised_icon": null,
+                  "fixed_flag": 1,
+                  "customised_flag": null,
+                  "composed_ui_info_for_fsv": null,
+                  "customised_product_scope_tag_image_hash": null,
+                  "display_template": null,
+                  "customised_product_scope_tag_image_description": null,
+                  "branding_color": "#EE4D2D",
+                  "is_shop_preferred_plus": false,
+                  "voucher_ui_tag": 1,
+                  "is_spp_kyc": false,
+                  "activation_popup_info": null,
+                  "activation_popup": null,
+                  "flag": null
+                },
+                "product_rule": {
+                  "has_product_limit": true
+                },
+                "user_status": {
+                  "is_claimed_before": false,
+                  "is_used_before": null,
+                  "user_voucher_status": 1
+                },
+                "extra_info": {
+                  "opv_item_info": null,
+                  "airpay_opv_extra_info": null,
+                  "sku_opv_extra_info": null,
+                  "spp_extra_info": {
+                    "spp_display_info": null,
+                    "distributed_labels": null,
+                    "spp_distribution_channel": null
+                  }
+                },
+                "voucher_payment_rule": {
+                  "SpmChannelIds": [
+                    5001800,
+                    5002900,
+                    5002800,
+                    5007201,
+                    5007202,
+                    5007400,
+                    5014000,
+                    5002601
+                  ],
+                  "VoucherPaymentTypes": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "exclusive_channel_type": 0,
+                "detail_multi_reward_info": null
+              },
+              "tracker_info": "",
+              "items": null,
+              "assets": {
+                "shop_asset_text": null,
+                "shop_account_portrait": null,
+                "shopid": null,
+                "shop_asset_image": null,
+                "shop_rectangle_logo": null,
+                "shop_circle_logo": null,
+                "shop_name": null,
+                "discount_amount_text": null,
+                "discount_percentage_text": null,
+                "followed": null,
+                "featured_items": null,
+                "redirect_url": null
+              },
+              "collection_voucher_entity_info": {
+                "collection_id": 80156022259097,
+                "entity_id": 12845885989394,
+                "voucher_id": 1428006939561984,
+                "display_name": "",
+                "ribbon_text": "",
+                "bold_text": "",
+                "light_text": "",
+                "redirect_url": "",
+                "shop_round_logo_image_hash": "",
+                "voucher_image_hash": "",
+                "user_claimed_image_hash": "",
+                "fully_redeemed_image_hash": "",
+                "user_used_image_hash": "",
+                "item_id": null,
+                "item_price": 0,
+                "item_image_hash": "",
+                "voucher_image_alt_text": null,
+                "user_claimed_image_alt_text": null,
+                "fully_redeemed_image_alt_text": null,
+                "user_used_image_alt_text": null
+              },
+              "recommendation_info": ""
+            }
+          ],
+          "is_shopee_wallet_activated": null,
+          "total_count": 1,
+          "collection_id": "80156022259097",
+          "component_id": 42548085,
+          "spp_kyc_activation_status": -1
+        }
+      ]
+    }
+  },
+  {
+    "collection": "26725694958781",
+    "status_code": 200,
+    "ok": true,
+    "response": {
+      "error": null,
+      "error_message": null,
+      "data": [
+        {
+          "vouchers": [
+            {
+              "voucher": {
+                "voucher_identifier": {
+                  "promotion_id": 1428006938906624,
+                  "voucher_code": "CRMNUIIZCL80T6BVQ2",
+                  "signature": "2169daa95e773592dca2606c251db1a8869969d4dc17e8f44129bfce3fb7c58c",
+                  "signature_source": 0
+                },
+                "info": {
+                  "status": 1,
+                  "voucher_market_type": 1,
+                  "use_type": 0,
+                  "voucher_external_market_type": null
+                },
+                "reward_info": {
+                  "reward_type": 0,
+                  "min_spend": 0,
+                  "value": 8000000000,
+                  "percentage": 0,
+                  "cap": 0,
+                  "min_item_quantity": 0
+                },
+                "shop_id": 0,
+                "time_info": {
+                  "start_time": 1780246800,
+                  "end_time": 1782838740,
+                  "claim_start_time": 1780246800,
+                  "claim_end_time": 1782838740,
+                  "valid_days": 0,
+                  "valid_duration": {
+                    "value_in_secs": 0,
+                    "type": 0
+                  },
+                  "has_expired": false
+                },
+                "quota_info": {
+                  "percentage_claimed": 0,
+                  "percentage_used": 13,
+                  "quota_type": 1,
+                  "fully_redeemed": false,
+                  "fully_used": false,
+                  "usage_limit_per_user": 1,
+                  "remaining_usage_limit": 1,
+                  "disabled": false
+                },
+                "ui_info": {
+                  "icon_hash": "e6a3b7beffa95ca492926978d5235f79",
+                  "icon_text": "SHOPEE",
+                  "use_link": null,
+                  "title": null,
+                  "display_labels": null,
+                  "customised_labels": [
+                    "Dành cho Đơn đầu tiên"
+                  ],
+                  "customised_product_scope_tags": null,
+                  "user_scope_error_message": null,
+                  "ui_display_type": null,
+                  "customised_mall_name": null,
+                  "small_icon_list": null,
+                  "is_shop_official": false,
+                  "is_shop_preferred": false,
+                  "shopee_wallet_only": false,
+                  "sub_icon_text": null,
+                  "is_customised_icon": null,
+                  "fixed_flag": 1,
+                  "customised_flag": null,
+                  "composed_ui_info_for_fsv": null,
+                  "customised_product_scope_tag_image_hash": null,
+                  "display_template": null,
+                  "customised_product_scope_tag_image_description": null,
+                  "branding_color": "#EE4D2D",
+                  "is_shop_preferred_plus": false,
+                  "voucher_ui_tag": 1,
+                  "is_spp_kyc": false,
+                  "activation_popup_info": null,
+                  "activation_popup": null,
+                  "flag": null
+                },
+                "product_rule": {
+                  "has_product_limit": true
+                },
+                "user_status": {
+                  "is_claimed_before": false,
+                  "is_used_before": null,
+                  "user_voucher_status": 1
+                },
+                "extra_info": {
+                  "opv_item_info": null,
+                  "airpay_opv_extra_info": null,
+                  "sku_opv_extra_info": null,
+                  "spp_extra_info": {
+                    "spp_display_info": null,
+                    "distributed_labels": null,
+                    "spp_distribution_channel": null
+                  }
+                },
+                "voucher_payment_rule": {
+                  "SpmChannelIds": [
+                    5001800,
+                    5002900,
+                    5002800,
+                    5007201,
+                    5007202,
+                    5007400,
+                    5014000,
+                    5002601
+                  ],
+                  "VoucherPaymentTypes": [
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "exclusive_channel_type": 0,
+                "detail_multi_reward_info": null
+              },
+              "tracker_info": "",
+              "items": null,
+              "assets": {
+                "shop_asset_text": null,
+                "shop_account_portrait": null,
+                "shopid": null,
+                "shop_asset_image": null,
+                "shop_rectangle_logo": null,
+                "shop_circle_logo": null,
+                "shop_name": null,
+                "discount_amount_text": null,
+                "discount_percentage_text": null,
+                "followed": null,
+                "featured_items": null,
+                "redirect_url": null
+              },
+              "collection_voucher_entity_info": {
+                "collection_id": 26725694958781,
+                "entity_id": 12845491403410,
+                "voucher_id": 1428006938906624,
+                "display_name": "",
+                "ribbon_text": "",
+                "bold_text": "",
+                "light_text": "",
+                "redirect_url": "",
+                "shop_round_logo_image_hash": "",
+                "voucher_image_hash": "",
+                "user_claimed_image_hash": "",
+                "fully_redeemed_image_hash": "",
+                "user_used_image_hash": "",
+                "item_id": null,
+                "item_price": 0,
+                "item_image_hash": "",
+                "voucher_image_alt_text": null,
+                "user_claimed_image_alt_text": null,
+                "fully_redeemed_image_alt_text": null,
+                "user_used_image_alt_text": null
+              },
+              "recommendation_info": ""
+            }
+          ],
+          "is_shopee_wallet_activated": null,
+          "total_count": 1,
+          "collection_id": "26725694958781",
+          "component_id": 42548086,
+          "spp_kyc_activation_status": -1
+        }
+      ]
+    }
+  }
+]
