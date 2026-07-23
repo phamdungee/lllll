@@ -406,13 +406,22 @@ async function resolveChromiumExecutablePath(options = {}) {
         }
     }
 
+    const pf = process.env.ProgramFiles || 'C:\\Program Files';
+    const pfx86 = process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)';
+    const localAppData = process.env.LOCALAPPDATA || '';
     const commonPaths = [
+        path.join(pf, 'Google', 'Chrome', 'Application', 'chrome.exe'),
+        path.join(pfx86, 'Google', 'Chrome', 'Application', 'chrome.exe'),
+        localAppData ? path.join(localAppData, 'Google', 'Chrome', 'Application', 'chrome.exe') : '',
+        path.join(pf, 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
+        path.join(pfx86, 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
+        localAppData ? path.join(localAppData, 'Microsoft', 'Edge', 'Application', 'msedge.exe') : '',
         '/usr/bin/google-chrome-stable',
         '/usr/bin/google-chrome',
         '/usr/bin/chromium',
         '/usr/bin/chromium-browser',
         '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-    ];
+    ].filter(Boolean);
     for (const candidate of commonPaths) {
         if (fileExists(candidate)) {
             chromiumExecutablePathCache.path = candidate;
