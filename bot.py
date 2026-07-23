@@ -588,7 +588,7 @@ SHOPEE_CHECK_RETRY_MAX_DELAY = float(os.getenv("SHOPEE_CHECK_RETRY_MAX_DELAY", "
 SHOPEE_CHECK_RETRY_STATUS_INTERVAL = float(os.getenv("SHOPEE_CHECK_RETRY_STATUS_INTERVAL", "5.0"))
 SHOPEE_CHECK_USE_STORED_PROXY = os.getenv(
     "SHOPEE_CHECK_USE_STORED_PROXY",
-    os.getenv("SHOPEE_CHECK_USE_PROXY", "false"),
+    os.getenv("SHOPEE_CHECK_USE_PROXY", "true"),
 ).lower() == "true"
 SHOPEE_CHECK_PREFER_PROXY = (
     SHOPEE_CHECK_USE_STORED_PROXY
@@ -7926,10 +7926,8 @@ async def check_shopee_lookup_local_browser(target: str, fast_status: Optional[b
             if not cookie:
                 if not SHOPEE_CHECK_COOKIELESS_BROWSER:
                     return {"success": False, "error": "Chưa có cookie/session Shopee để check", "attempts": attempts}
-                cookie, browser_candidate = "", {}
-            proxy_url = await get_shopee_check_proxy() if retry_index < proxy_attempts else ""
-            if retry_index < proxy_attempts and not proxy_url and SHOPEE_CHECK_USE_STORED_PROXY:
-                proxy_url = format_proxy_url(browser_candidate.get("proxy") or "")
+            account_stored_proxy = format_proxy_url((browser_candidate or {}).get("proxy") or (browser_candidate or {}).get("formattedProxy") or "")
+            proxy_url = account_stored_proxy or (await get_shopee_check_proxy() if retry_index < proxy_attempts else "")
             request_cookie = build_proxy_safe_shopee_check_cookie(cookie) if proxy_url else cookie
             try:
                 data = await get_shopee_check_worker().request(
