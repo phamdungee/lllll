@@ -8010,9 +8010,8 @@ async def check_shopee_lookup_local_browser(target: str, fast_status: Optional[b
     cookie, browser_candidate = await get_shopee_check_browser_cookie_cached()
     if not cookie and not SHOPEE_CHECK_COOKIELESS_BROWSER:
         return {"success": False, "error": "missing_cookie", "attempts": []}
-    proxy_url = await get_shopee_check_proxy()
-    if not proxy_url and SHOPEE_CHECK_USE_STORED_PROXY:
-        proxy_url = format_proxy_url(browser_candidate.get("proxy") or "")
+    account_stored_proxy = format_proxy_url((browser_candidate or {}).get("proxy") or (browser_candidate or {}).get("formattedProxy") or "")
+    proxy_url = account_stored_proxy or (await get_shopee_check_proxy())
     request_cookie = build_proxy_safe_shopee_check_cookie(cookie) if proxy_url else cookie
 
     async def _cookie():

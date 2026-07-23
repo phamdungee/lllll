@@ -5002,16 +5002,17 @@ async function buildSavedShopeeSessionCandidates(telegramId, input = {}, fallbac
     const seen = new Set();
     const manualCookie = normalizeManualShopeeCookie(input);
     const scopedTelegramId = String(telegramId || '').trim();
-    const useProxy = parseBoolean(input.useProxy ?? input.use_proxy ?? input.withProxy ?? input.with_proxy, Boolean(fallbackProxy));
+    const useProxy = parseBoolean(input.useProxy ?? input.use_proxy ?? input.withProxy ?? input.with_proxy, true);
     const preferFallbackProxy = Boolean(fallbackProxy) && parseBoolean(
         input.preferFallbackProxy ?? input.prefer_fallback_proxy ?? input.forceProxy ?? input.force_proxy,
         false
     );
     const skipF02Sessions = parseBoolean(input.skipF02Sessions ?? input.skip_f02_sessions, SHOPEE_ACCOUNT_SKIP_F02_SESSIONS);
     const resolveCandidateProxy = accountProxy => {
-        if (!useProxy) return '';
-        if (preferFallbackProxy) return fallbackProxy || accountProxy || '';
-        return accountProxy || fallbackProxy || '';
+        if (preferFallbackProxy && fallbackProxy) return fallbackProxy;
+        if (accountProxy) return accountProxy;
+        if (useProxy) return fallbackProxy || '';
+        return '';
     };
 
     if (manualCookie) {
@@ -8223,7 +8224,7 @@ async function handleShopeeAccountCheckApi(req, res) {
         }
 
         const scope = req.telegramScope || { source: 'database_api', telegramId: '', databaseWide: true };
-        const useProxy = parseBoolean(input.useProxy ?? input.use_proxy ?? input.withProxy ?? input.with_proxy, false);
+        const useProxy = parseBoolean(input.useProxy ?? input.use_proxy ?? input.withProxy ?? input.with_proxy, true);
         const fallbackProxy = useProxy && input.proxy ? formatProxy(input.proxy, input.type || input.proxyType || 'http') : null;
         const useAllDatabase = scope.source === 'database_api' || (
             scope.source === 'bot_api' && (
