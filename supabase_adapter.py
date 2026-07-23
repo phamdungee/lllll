@@ -195,18 +195,46 @@ class AsyncSupabaseCollection:
     def _normalize_doc(self, row: Dict[str, Any]) -> Dict[str, Any]:
         """Convert a Supabase row into a standard Mongo document dict."""
         doc = {}
-        # Copy top-level row keys into doc first
+        # Merge doc column if present
+        if "doc" in row and isinstance(row["doc"], dict):
+            doc.update(copy.deepcopy(row["doc"]))
+        
+        # Merge top-level row keys (non-null takes precedence)
         for k, v in row.items():
             if k != "doc" and v is not None:
-                doc[k] = v
-        # Merge doc column if present (doc carries full mongo document data)
-        if "doc" in row and isinstance(row["doc"], dict):
-            for k, v in row["doc"].items():
-                if v is not None or k not in doc:
+                if k not in doc or doc[k] is None:
                     doc[k] = v
+
+        # CamelCase / snake_case fallbacks for account attributes
+        proxy_val = row.get("proxy") or doc.get("proxy") or doc.get("formattedProxy") or ""
+        if proxy_val:
+            doc["proxy"] = proxy_val
+            doc["formattedProxy"] = proxy_val
+
+        telegram_id_val = row.get("telegramId") or row.get("telegram_id") or doc.get("telegramId") or doc.get("telegram_id") or ""
+        if telegram_id_val:
+            doc["telegramId"] = str(telegram_id_val)
+            doc["telegram_id"] = str(telegram_id_val)
+
+        phone_hint_val = row.get("phoneHint") or row.get("phone_hint") or doc.get("phoneHint") or doc.get("phone_hint") or ""
+        if phone_hint_val:
+            doc["phoneHint"] = str(phone_hint_val)
+
+        last_checked_val = row.get("lastChecked") or row.get("last_checked") or doc.get("lastChecked") or doc.get("last_checked")
+        if last_checked_val:
+            doc["lastChecked"] = last_checked_val
+
+        proxy_source_val = row.get("proxySource") or row.get("proxy_source") or doc.get("proxySource") or doc.get("proxy_source")
+        if proxy_source_val:
+            doc["proxySource"] = proxy_source_val
+
+        proxy_assigned_at_val = row.get("proxyAssignedAt") or row.get("proxy_assigned_at") or doc.get("proxyAssignedAt") or doc.get("proxy_assigned_at")
+        if proxy_assigned_at_val:
+            doc["proxyAssignedAt"] = proxy_assigned_at_val
+
         # Ensure _id is present
         if "_id" not in doc:
-            doc["_id"] = str(row.get("id") or doc.get("id") or str(uuid.uuid4()))
+            doc["_id"] = str(row.get("id") or row.get("_id") or doc.get("id") or doc.get("_id") or str(uuid.uuid4()))
         if "id" not in doc:
             doc["id"] = doc["_id"]
         return doc
@@ -270,9 +298,18 @@ class AsyncSupabaseCollection:
             "doc": doc,
         }
         # Copy top-level compatible keys if they match expected table columns
-        for key in ("username", "status", "product_id", "order_id", "user_id", "type", "key", "version", "chat_id"):
-            if key in doc:
+        for key in ("username", "status", "proxy", "cookie", "loginMethod", "proxySource", "product_id", "order_id", "user_id", "type", "key", "version", "chat_id"):
+            if key in doc and doc[key] is not None:
                 payload[key] = doc[key]
+
+        if "telegramId" in doc and doc["telegramId"] is not None:
+            payload["telegram_id"] = str(doc["telegramId"])
+        if "phoneHint" in doc and doc["phoneHint"] is not None:
+            payload["phone_hint"] = str(doc["phoneHint"])
+        if "proxySource" in doc and doc["proxySource"] is not None:
+            payload["proxy_source"] = str(doc["proxySource"])
+        if "lastChecked" in doc and doc["lastChecked"] is not None:
+            payload["last_checked"] = str(doc["lastChecked"])
 
         try:
             await asyncio.to_thread(

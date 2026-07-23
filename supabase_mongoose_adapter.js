@@ -230,11 +230,43 @@ function deepClone(obj) {
 function rowToDoc(row) {
     if (!row) return null;
     const doc = deepClone((row.doc && typeof row.doc === 'object') ? row.doc : {});
-    // Promote top-level columns into doc so filters work
+    // Promote top-level columns into doc so filters & property access work
     for (const [k, v] of Object.entries(row)) {
-        if (k !== 'doc' && !(k in doc)) doc[k] = v;
+        if (k !== 'doc' && v !== null && v !== undefined) {
+            if (!(k in doc) || doc[k] === null || doc[k] === undefined) {
+                doc[k] = v;
+            }
+        }
     }
-    if (!doc._id) doc._id = String(row.id || '');
+    // Fallback for proxy & camelCase attributes
+    const proxyVal = row.proxy || doc.proxy || doc.formattedProxy || '';
+    if (proxyVal) {
+        doc.proxy = proxyVal;
+        doc.formattedProxy = proxyVal;
+    }
+    const telegramIdVal = row.telegramId || row.telegram_id || doc.telegramId || doc.telegram_id || '';
+    if (telegramIdVal) {
+        doc.telegramId = String(telegramIdVal);
+        doc.telegram_id = String(telegramIdVal);
+    }
+    const phoneHintVal = row.phoneHint || row.phone_hint || doc.phoneHint || doc.phone_hint || '';
+    if (phoneHintVal) {
+        doc.phoneHint = String(phoneHintVal);
+    }
+    const lastCheckedVal = row.lastChecked || row.last_checked || doc.lastChecked || doc.last_checked;
+    if (lastCheckedVal) {
+        doc.lastChecked = lastCheckedVal;
+    }
+    const proxySourceVal = row.proxySource || row.proxy_source || doc.proxySource || doc.proxy_source;
+    if (proxySourceVal) {
+        doc.proxySource = proxySourceVal;
+    }
+    const proxyAssignedAtVal = row.proxyAssignedAt || row.proxy_assigned_at || doc.proxyAssignedAt || doc.proxy_assigned_at;
+    if (proxyAssignedAtVal) {
+        doc.proxyAssignedAt = proxyAssignedAtVal;
+    }
+
+    if (!doc._id) doc._id = String(row._id || row.id || '');
     if (!doc.id)  doc.id  = doc._id;
     return doc;
 }
@@ -244,7 +276,16 @@ function docToRow(doc) {
     const payload = deepClone(doc);
     payload._id = id;
     payload.id  = id;
-    return { id, doc: payload };
+    const row = { id, doc: payload };
+    for (const key of ['username', 'status', 'proxy', 'cookie', 'loginMethod', 'proxySource']) {
+        if (doc[key] !== undefined && doc[key] !== null) row[key] = doc[key];
+    }
+    if (doc.telegramId) row.telegram_id = String(doc.telegramId);
+    if (doc.phoneHint) row.phone_hint = String(doc.phoneHint);
+    if (doc.proxySource) row.proxy_source = String(doc.proxySource);
+    if (doc.lastChecked) row.last_checked = doc.lastChecked;
+    if (doc.proxyAssignedAt) row.proxy_assigned_at = doc.proxyAssignedAt;
+    return row;
 }
 
 // ─── Fetch all rows from a table ─────────────────────────────────────────────
