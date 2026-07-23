@@ -195,13 +195,15 @@ class AsyncSupabaseCollection:
     def _normalize_doc(self, row: Dict[str, Any]) -> Dict[str, Any]:
         """Convert a Supabase row into a standard Mongo document dict."""
         doc = {}
-        # Merge doc column if present
-        if "doc" in row and isinstance(row["doc"], dict):
-            doc.update(row["doc"])
-        # Copy top-level row keys into doc
+        # Copy top-level row keys into doc first
         for k, v in row.items():
-            if k != "doc":
+            if k != "doc" and v is not None:
                 doc[k] = v
+        # Merge doc column if present (doc carries full mongo document data)
+        if "doc" in row and isinstance(row["doc"], dict):
+            for k, v in row["doc"].items():
+                if v is not None or k not in doc:
+                    doc[k] = v
         # Ensure _id is present
         if "_id" not in doc:
             doc["_id"] = str(row.get("id") or doc.get("id") or str(uuid.uuid4()))
